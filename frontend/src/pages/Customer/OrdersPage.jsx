@@ -81,7 +81,7 @@ export default function OrdersPage() {
           </div>
         )}
 
-        <h1 style={S.title}>Lịch sử đơn hàng</h1>
+        <h1>Lịch sử đơn hàng</h1>
         <p style={S.sub}>Xem lại những hành trình vị giác tuyệt vời mà bạn đã từng trải nghiệm cùng Ẩm Thực Việt.</p>
 
         <div style={S.tabs}>

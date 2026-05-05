@@ -491,7 +491,7 @@ export default function AdminProductsPage() {
 const S = {
   content:{flex:1,padding:'32px 36px',background:'#FAF7F4',overflowY:'auto',position:'relative'},
   header:{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:24},
-  title:{fontSize:28,fontWeight:800,color:'#1A0A00',marginBottom:4},
+  title:{fontSize:28,color:'#1A0A00',marginBottom:4},
   subtitle:{fontSize:13,color:'#7A4A2A'},
   searchBox:{display:'flex',alignItems:'center',gap:8,background:'white',border:'1px solid #F0D5C8',borderRadius:10,padding:'10px 16px',width:260},
   searchInput:{border:'none',outline:'none',fontSize:13,background:'transparent',flex:1},

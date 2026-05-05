@@ -284,7 +284,7 @@ export default function AdminCouponsPage() {
 const S = {
   content:{flex:1,padding:'32px 36px',background:'#FAF7F4',overflowY:'auto'},
   header:{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:24},
-  title:{fontSize:26,fontWeight:800,color:'#1A0A00',marginBottom:4},
+  title:{fontSize:26,color:'#1A0A00',marginBottom:4},
   subtitle:{fontSize:13,color:'#7A4A2A'},
   addBtn:{display:'inline-flex',alignItems:'center',gap:6,background:'#C84B11',color:'white',border:'none',padding:'10px 20px',borderRadius:10,fontWeight:700,cursor:'pointer',fontSize:13},
   statsRow:{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:14,marginBottom:24},

@@ -65,8 +65,6 @@ export default function Register() {
             <Link to="/login" style={S.loginLink}>Đã có tài khoản?</Link>
           </div>
 
-          <h2 style={S.title}>Kiến tạo hành trình mới</h2>
-          <p style={S.subtitle}>Tham gia cộng đồng để khám phá những hương vị độc bản của Sài Gòn.</p>
 
           {error && (
             <div style={S.errBox}>
@@ -82,7 +80,7 @@ export default function Register() {
                 <FiUser size={15} color="#B08070" />
                 <input
                   type="text"
-                  placeholder="Nguyễn Văn A"
+                  placeholder="Nhập họ và tên"
                   style={S.inp}
                   value={form.full_name}
                   onChange={e => setForm({ ...form, full_name: e.target.value })}
@@ -98,7 +96,7 @@ export default function Register() {
                 <FiMail size={15} color="#B08070" />
                 <input
                   type="text"
-                  placeholder="name@example.com"
+                  placeholder="Nhập email hoặc số điện thoại"
                   style={S.inp}
                   value={form.email}
                   onChange={e => setForm({ ...form, email: e.target.value })}
@@ -163,7 +161,7 @@ export default function Register() {
         </div>
 
         <div style={S.foot}>
-          <span>© 2024 ẨM THỰC VIỆT</span>
+          <span>© 2026 ẨM THỰC VIỆT</span>
           <span>•</span><span>BẢO MẬT</span>
           <span>•</span><span>TRỢ GIÚP</span>
         </div>
@@ -191,7 +189,7 @@ const S = {
   topRow: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 },
   logoText: { fontSize: 16, fontWeight: 700, color: '#C84B11' },
   loginLink: { fontSize: 13, color: '#7A4A2A', background: '#FFF5F0', padding: '6px 16px', borderRadius: 20, border: '1px solid #F0D5C8', textDecoration: 'none' },
-  title: { fontSize: 22, fontWeight: 800, color: '#1A0A00', marginBottom: 4 },
+  title: { fontSize: 22,  color: '#1A0A00', marginBottom: 4 },
   subtitle: { fontSize: 13, color: '#7A4A2A', marginBottom: 20, lineHeight: 1.6 },
   errBox: { display: 'flex', alignItems: 'center', gap: 8, background: '#FEE2E2', color: '#991B1B', padding: '10px 14px', borderRadius: 8, fontSize: 13, marginBottom: 16 },
   field: { marginBottom: 14 },

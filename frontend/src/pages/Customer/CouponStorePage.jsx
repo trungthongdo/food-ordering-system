@@ -140,7 +140,7 @@ export default function CouponStorePage() {
         {/* Header */}
         <div style={S.header}>
           <div>
-            <h1 style={S.title}><FiTag size={26} color="#C84B11"/> Kho phiếu giảm giá</h1>
+            <h1 > Kho phiếu giảm giá</h1>
             <p style={S.subtitle}>Nhận phiếu giảm giá và sử dụng khi đặt hàng để tiết kiệm hơn!</p>
           </div>
           <button style={S.shopBtn} onClick={() => navigate('/products')}>

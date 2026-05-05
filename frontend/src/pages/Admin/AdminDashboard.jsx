@@ -176,7 +176,6 @@ export default function AdminDashboard() {
                 {(stats.top_products || []).slice(0, 5).map((p, i) => (
                   <div key={p.id} style={styles.topProd}>
                     <div style={styles.topProdRank}>#{i + 1}</div>
-                    <div style={styles.topProdImg}>🍜</div>
                     <div style={{ flex: 1 }}>
                       <div style={styles.topProdName}>{p.name}</div>
                       <div style={styles.topProdSold}>{p.total_sold} đơn hàng</div>
@@ -203,7 +202,7 @@ const styles = {
   layout: { display: 'flex', minHeight: '100vh' },
   content: { flex: 1, padding: '32px', background: '#FAF7F4', overflowY: 'auto' },
   topbar: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 28 },
-  greeting: { fontSize: 26, fontWeight: 800, color: '#1A0A00' },
+  greeting: { fontSize: 26, color: '#1A0A00' },
   greetingSub: { fontSize: 13, color: '#7A4A2A', marginTop: 4 },
   statsGrid: { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, marginBottom: 28 },
   statCard: { background: 'white', borderRadius: 16, padding: '20px', position: 'relative', boxShadow: '0 2px 8px rgba(0,0,0,0.05)' },

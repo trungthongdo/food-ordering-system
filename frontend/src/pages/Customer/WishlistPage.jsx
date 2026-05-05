@@ -74,13 +74,8 @@ export default function WishlistPage() {
         {/* Header */}
         <div style={S.header}>
           <div>
-            <div style={S.breadcrumb}>
-              <span style={S.breadLink} onClick={() => navigate('/')}>Trang chủ</span>
-              <span style={S.sep}> / </span>
-              <span style={S.breadCur}>Yêu thích</span>
-            </div>
-            <h1 style={S.title}>
-              <FiHeart size={28} color="#C84B11" fill="#C84B11" style={{ marginRight: 10 }} />
+            
+            <h1 >
               Danh sách yêu thích
             </h1>
             <p style={S.subtitle}>

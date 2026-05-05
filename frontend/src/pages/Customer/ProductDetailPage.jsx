@@ -6,7 +6,9 @@ import ProductCard from '../../components/common/ProductCard';
 import productService from '../../services/productService';
 import cartService from '../../services/cartService';
 import { useAuth } from '../../context/AuthContext';
+import { FaFireAlt } from "react-icons/fa";
 
+import { MdTimer } from "react-icons/md";
 export default function ProductDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -77,7 +79,7 @@ export default function ProductDetailPage() {
 
             {product.description && (
               <div style={styles.descBox}>
-                <div style={styles.descTitle}>✨ Câu chuyện món ăn</div>
+                <div style={styles.descTitle}>Câu chuyện món ăn</div>
                 <p style={styles.desc}>"{product.description}"</p>
               </div>
             )}
@@ -115,12 +117,8 @@ export default function ProductDetailPage() {
               </button>
             </div>
 
-            <div style={styles.metaRow}>
-              <span style={styles.meta}>⏱ 15–20 phút</span>
-              <span style={styles.meta}>🔥 450 Kcal</span>
-            </div>
           </div>
-        </div>
+        </div>  
 
         {/* Related */}
         {related.length > 0 && (
@@ -167,7 +165,7 @@ const styles = {
     padding: '4px 12px', borderRadius: 20, fontSize: 12, fontWeight: 600,
     alignSelf: 'flex-start',
   },
-  name: { fontSize: 32, fontWeight: 800, color: '#1A0A00', lineHeight: 1.3 },
+  name: { fontSize: 32, color: '#1A0A00', lineHeight: 1.3 },
   price: { fontSize: 28, fontWeight: 700, color: '#C84B11' },
 
   descBox: {

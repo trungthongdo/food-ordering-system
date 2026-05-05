@@ -78,7 +78,7 @@ export default function ProductsPage() {
 
         {/* Content */}
         <div style={styles.content}>
-          <h1 style={styles.pageTitle}>Thực Đơn Của Chúng Tôi</h1>
+          <h1 >Thực Đơn Của Chúng Tôi</h1>
           <p style={styles.pageDesc}>Khám phá tinh hoa ẩm thực Việt qua những món ăn được chế biến từ nguyên liệu tươi ngon nhất trong ngày.</p>
 
           {/* Search bar */}

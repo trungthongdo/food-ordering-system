@@ -12,7 +12,7 @@ import Navbar from '../../components/common/Navbar';
 import Footer from '../../components/common/Footer';
 import ProductCard from '../../components/common/ProductCard';
 import productService from '../../services/productService';
-
+import { ImHipster } from "react-icons/im";
 // Map tên danh mục → icon react
 const CATEGORY_ICONS = {
   'Cơm':           MdSetMeal,
@@ -28,6 +28,7 @@ const CATEGORY_ICONS = {
   'Lẩu & Nướng':  MdRamenDining,
   'Cơm chiên':     MdSetMeal,
 };
+
 const DEFAULT_CAT_ICON = MdSetMeal;
 
 export default function HomePage() {
@@ -36,7 +37,7 @@ export default function HomePage() {
   const [products, setProducts] = useState([]);
   const [activeCategory, setActiveCategory] = useState(null);
   const [email, setEmail] = useState('');
-
+  const [hoveredCat, setHoveredCat] = useState(null);
   useEffect(() => {
     productService.getCategories().then(res => setCategories(res.data.categories));
     productService.getProducts({}).then(res => setProducts(res.data.products.slice(0, 8)));
@@ -49,8 +50,8 @@ export default function HomePage() {
         {/* ── Hero ── */}
         <div style={S.hero}>
           <div style={S.heroLeft}>
-            <span style={S.heroBadge}>ƯU ĐÃI ĐỘC QUYỀN</span>
-            <h1 style={S.heroTitle}>Giảm 30% cho<br />đơn hàng đầu tiên</h1>
+            <span>ƯU ĐÃI ĐỘC QUYỀN</span>
+            <h1 >Giảm 30% cho<br />đơn hàng đầu tiên</h1>
             <p style={S.heroDesc}>Khám phá hương vị truyền thống Việt Nam với phong cách đương đại tinh tế.</p>
             <button style={S.heroBtn} onClick={() => navigate('/products')}>
               Đặt ngay hôm nay <FiArrowRight size={16} />
@@ -58,23 +59,24 @@ export default function HomePage() {
           </div>
           <div style={S.heroRight}>
             <div style={S.heroCard1}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 18}}>
                 <div style={{ ...S.heroCardIcon, background: 'rgba(255,255,255,0.2)' }}>
                   <FiZap size={18} color="white" />
                 </div>
-                <span style={{ fontWeight: 700, color: 'white', fontSize: 16 }}>Giao hàng cực nhanh</span>
+                <span style={{ fontWeight: 700, color: 'white', fontSize: 16 }}>GIAO HÀNG CỰC NHANH</span>
               </div>
-              <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.85)', marginBottom: 12 }}>Đảm bảo nóng hổi trong 30 phút</p>
-              <span style={S.heroCardLink}>Tìm hiểu thêm <FiArrowRight size={12} /></span>
+              <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.85)', marginBottom: 12 }}>Đảm bảo nóng hổi trong 30 phút</p>
+              <span style={S.heroCardLink}>Tìm hiểu thêm <FiArrowRight size={14} /></span>
             </div>
             <div style={S.heroCard2}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
                 <div style={{ ...S.heroCardIcon, background: '#FDE8DC' }}>
-                  <FiHeart size={18} color="#C84B11" />
+                  <FiHeart size={18} color="#d65114" />
                 </div>
-                <span style={{ fontWeight: 700, color: '#1A0A00', fontSize: 16 }}>Thực đơn Sức khoẻ</span>
+                <span style={{ fontWeight: 700, color: '#1A0A00', fontSize: 20 }}>Thực đơn Sức khoẻ</span>
               </div>
-              <p style={{ fontSize: 13, color: '#7A4A2A', marginBottom: 12 }}>Sử dụng nguyên liệu hữu cơ</p>
+              <p style={{ fontSize: 15, color: '#7A4A2A', marginBottom: 12 }}>Sử dụng nguyên liệu hữu cơ</p>
+              <p style={{ fontSize: 15, color: '#7A4A2A', marginBottom: 12 }}>Đảm bảo chất lượng an toàn thực phẩm</p>
               <span style={{ ...S.heroCardLink, color: '#C84B11' }}>Xem danh sách <FiArrowRight size={12} /></span>
             </div>
           </div>
@@ -90,26 +92,59 @@ export default function HomePage() {
               Xem tất cả <FiArrowRight size={13} />
             </span>
           </div>
-          <div style={S.catRow}>
-            {categories.map(cat => {
-              const CatIcon = CATEGORY_ICONS[cat.name] || DEFAULT_CAT_ICON;
-              const isActive = activeCategory === cat.id;
-              return (
-                <div
-                  key={cat.id}
-                  style={{ ...S.catItem, ...(isActive ? S.catItemOn : {}) }}
-                  onClick={() => { setActiveCategory(cat.id); navigate(`/products?category_id=${cat.id}`); }}
-                >
-                  <div style={{ ...S.catIconWrap, ...(isActive ? S.catIconWrapOn : {}) }}>
-                    <CatIcon size={24} color={isActive ? 'white' : '#C84B11'} />
-                  </div>
-                  <span style={{ ...S.catName, ...(isActive ? { color: '#C84B11', fontWeight: 700 } : {}) }}>
-                    {cat.name}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
+           <div style={S.catRow}>
+  {categories.map(cat => {
+    const CatIcon = CATEGORY_ICONS[cat.name] || DEFAULT_CAT_ICON;
+    const isActive = activeCategory === cat.id;
+    const isHovered = hoveredCat === cat.id;
+
+    return (
+      <div
+        key={cat.id}
+        onMouseEnter={() => setHoveredCat(cat.id)}
+        onMouseLeave={() => setHoveredCat(null)}
+        style={{ 
+          ...S.catItem, 
+          // Chỉ hiện nền cam nhạt khi ĐANG được chọn
+          ...(isActive ? S.catItemOn : {}),
+          // Hiệu ứng nhích lên khi hover
+          ...(isHovered ? { transform: 'translateY(-4px)' } : {}),
+          transition: 'all 0.25s ease-in-out'
+        }}
+        onClick={() => { 
+          setActiveCategory(cat.id); 
+          navigate(`/products?category_id=${cat.id}`); 
+        }}
+      >
+        <div style={{ 
+          ...S.catIconWrap, 
+          // Nếu đang Active: Nền cam, viền cam. 
+          // Nếu đang Hover: Viền cam, nền trắng.
+          // Bình thường: Viền xám nhạt, nền trắng.
+          ...(isActive ? S.catIconWrapOn : isHovered ? { borderColor: '#C84B11', background: '#white' } : { borderColor: '#F0D5C8', background: 'white' }),
+          borderWidth: '1.5px',
+          borderStyle: 'solid'
+        }}>
+          <CatIcon 
+            size={24} 
+            // Icon trắng nếu Active, màu cam nếu Hover hoặc bình thường
+            color={isActive ? 'white' : '#C84B11'} 
+          />
+        </div>
+        
+        <span style={{ 
+          ...S.catName, 
+          // Chữ màu cam và đậm khi Active hoặc Hover, còn lại màu đen
+          ...((isActive || isHovered) 
+            ? { color: '#C84B11', fontWeight: 700 } 
+            : { color: '#1A0A00', fontWeight: 500 }) 
+        }}>
+          {cat.name}
+        </span>
+      </div>
+    );
+  })}
+</div>
         </div>
 
         {/* ── Popular products ── */}
@@ -135,6 +170,8 @@ export default function HomePage() {
             { Icon: FiHeart,  title: 'Nguyên liệu tươi',  desc: 'Chọn lọc từ nông trại sạch mỗi ngày' },
             { Icon: FiStar,   title: 'Chất lượng đỉnh',   desc: 'Được đầu bếp 5 sao chế biến' },
             { Icon: FiCoffee, title: 'Đa dạng thực đơn',  desc: 'Hơn 100 món ăn Việt đặc sắc' },
+            { Icon: ImHipster , title: 'Trải nghiệm tuyệt vời',  desc: 'Đặt món ngay hôm nay thôi!' },
+            
           ].map(({ Icon, title, desc }) => (
             <div key={title} style={S.whyCard}>
               <div style={S.whyIcon}><Icon size={22} color="#C84B11" /></div>
@@ -147,7 +184,7 @@ export default function HomePage() {
         {/* ── Newsletter ── */}
         <div style={S.newsletter}>
           <div style={S.nlIcon}><FiHeart size={28} color="#C84B11" fill="#C84B11" /></div>
-          <h2 style={S.nlTitle}>Nhận thông báo về món mới & Ưu đãi đặc biệt</h2>
+          <h2 >Nhận thông báo về món mới & Ưu đãi đặc biệt</h2>
           <p style={S.nlDesc}>Đăng ký bản tin để không bỏ lỡ bất kỳ chương trình khuyến mãi nào dành riêng cho bạn.</p>
           <div style={S.nlForm}>
             <input
@@ -194,7 +231,7 @@ const S = {
 
   prodGrid: { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 20 },
 
-  whySection: { maxWidth: 1200, margin: '48px auto 0', padding: '0 24px', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16 },
+  whySection: { maxWidth: 1200, margin: '48px auto 0', padding: '0 24px', display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 16 },
   whyCard: { background: 'white', borderRadius: 14, padding: '24px 20px', textAlign: 'center', boxShadow: '0 2px 8px rgba(200,75,17,0.06)' },
   whyIcon: { width: 48, height: 48, borderRadius: '50%', background: '#FDE8DC', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px' },
   whyTitle: { fontWeight: 700, fontSize: 15, color: '#1A0A00', marginBottom: 6 },

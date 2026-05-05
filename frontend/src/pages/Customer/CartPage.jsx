@@ -61,7 +61,7 @@ export default function CartPage() {
     <div>
       <Navbar />
       <div style={styles.page}>
-        <h1 style={styles.title}>Giỏ hàng của bạn</h1>
+        <h1>Giỏ hàng của bạn</h1>
 
         {cart.items.length === 0 ? (
           <div style={styles.empty}>

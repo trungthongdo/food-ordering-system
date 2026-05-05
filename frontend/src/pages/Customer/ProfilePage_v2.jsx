@@ -244,7 +244,7 @@ const S = {
   page:{maxWidth:1200,margin:'0 auto',padding:'40px 24px'},
   header:{display:'flex',alignItems:'center',gap:20,marginBottom:32,padding:'24px 28px',background:'white',borderRadius:20,boxShadow:'0 2px 12px rgba(200,75,17,0.06)'},
   avatar:{width:80,height:80,borderRadius:'50%',background:'linear-gradient(135deg,#C84B11,#E8601C)',color:'white',display:'flex',alignItems:'center',justifyContent:'center',fontSize:30,fontWeight:700,flexShrink:0},
-  name:{fontSize:22,fontWeight:800,color:'#1A0A00',marginBottom:3},
+  name:{fontSize:22,color:'#1A0A00',marginBottom:3},
   email:{fontSize:13,color:'#7A4A2A',marginBottom:4},
   birthday:{display:'flex',alignItems:'center',gap:5,fontSize:12,color:'#7A4A2A',marginBottom:8},
   badges:{display:'flex',alignItems:'center',gap:8},

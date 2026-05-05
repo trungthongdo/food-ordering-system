@@ -65,7 +65,6 @@ export default function Login() {
           </div>
 
           <h2 style={S.title}>Chào mừng trở lại!</h2>
-          <p style={S.subtitle}>Hương vị Việt đang chờ bạn thưởng thức.</p>
 
           {error && (
             <div style={S.errBox}>
@@ -80,7 +79,7 @@ export default function Login() {
                 <FiMail size={15} color="#B08070" />
                 <input
                   type="text"
-                  placeholder="vidu@saigon.vn"
+                  placeholder="Nhập email hoặc số điện thoại"
                   style={S.inp}
                   value={form.email}
                   onChange={e => setForm({ ...form, email: e.target.value })}
@@ -138,7 +137,7 @@ export default function Login() {
         </div>
 
         <div style={S.foot}>
-          <span>© 2024 ẨM THỰC VIỆT</span>
+          <span>© 2026 ẨM THỰC VIỆT</span>
           <span>•</span><span>BẢO MẬT</span>
           <span>•</span><span>TRỢ GIÚP</span>
         </div>
@@ -166,7 +165,7 @@ const S = {
   tabs: { display: 'flex', background: '#FFF5F0', borderRadius: 32, padding: 4, marginBottom: 28 },
   tab: { flex: 1, padding: '10px', borderRadius: 28, border: 'none', background: 'none', fontSize: 14, fontWeight: 500, cursor: 'pointer', color: '#7A4A2A', transition: 'all 0.2s' },
   tabOn: { background: '#C84B11', color: 'white', fontWeight: 600 },
-  title: { fontSize: 24, fontWeight: 800, color: '#1A0A00', marginBottom: 4 },
+  title: { fontSize: 24, color: '#1A0A00', marginBottom: 4 },
   subtitle: { fontSize: 13, color: '#7A4A2A', marginBottom: 24 },
   errBox: { display: 'flex', alignItems: 'center', gap: 8, background: '#FEE2E2', color: '#991B1B', padding: '10px 14px', borderRadius: 8, fontSize: 13, marginBottom: 16 },
   field: { marginBottom: 16 },

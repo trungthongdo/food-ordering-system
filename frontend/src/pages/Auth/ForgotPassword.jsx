@@ -44,20 +44,19 @@ export function ForgotPasswordPage() {
               <div style={S.sentIcon}><FiCheckCircle size={40} color="#059669"/></div>
               <h2 style={S.cardTitle}>Kiểm tra email của bạn</h2>
               <p style={S.cardSub}>Chúng tôi đã gửi hướng dẫn đặt lại mật khẩu đến<br/><strong>{email}</strong></p>
-              <p style={{fontSize:13,color:'#7A4A2A',marginTop:4}}>Không thấy? Kiểm tra thư mục Spam.</p>
+           
               <Link to="/login" style={S.submitBtn}>Quay lại đăng nhập</Link>
             </div>
           ) : (
             <>
               <h2 style={S.cardTitle}>Quên mật khẩu?</h2>
-              <p style={S.cardSub}>Nhập email tài khoản, chúng tôi sẽ gửi link đặt lại mật khẩu.</p>
               {error && <div style={S.errBox}><FiAlertCircle size={14}/> {error}</div>}
               <form onSubmit={handleSubmit}>
                 <div style={S.field}>
                   <label style={S.lbl}>EMAIL TÀI KHOẢN</label>
                   <div style={S.inpWrap}>
                     <FiMail size={15} color="#B08070"/>
-                    <input type="email" placeholder="vidu@saigon.vn" style={S.inp} value={email} onChange={e=>setEmail(e.target.value)} required/>
+                    <input type="email" placeholder="Nhập email " style={S.inp} value={email} onChange={e=>setEmail(e.target.value)} required/>
                   </div>
                 </div>
                 <button type="submit" style={S.submitBtn} disabled={loading}>
@@ -169,7 +168,7 @@ const S = {
   backLink:{display:'inline-flex',alignItems:'center',gap:6,fontSize:13,color:'#7A4A2A',marginBottom:24,textDecoration:'none'},
   sentWrap:{display:'flex',flexDirection:'column',alignItems:'center',gap:12,textAlign:'center'},
   sentIcon:{width:80,height:80,borderRadius:'50%',background:'#D1FAE5',display:'flex',alignItems:'center',justifyContent:'center'},
-  cardTitle:{fontSize:22,fontWeight:800,color:'#1A0A00',marginBottom:6},
+  cardTitle:{fontSize:22,color:'#1A0A00',marginBottom:6},
   cardSub:{fontSize:13,color:'#7A4A2A',marginBottom:16,lineHeight:1.7,textAlign:'center'},
   errBox:{display:'flex',alignItems:'center',gap:8,background:'#FEE2E2',color:'#991B1B',padding:'10px 14px',borderRadius:8,fontSize:13,marginBottom:14},
   field:{marginBottom:14},
