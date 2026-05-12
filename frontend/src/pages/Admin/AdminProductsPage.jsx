@@ -92,7 +92,7 @@ function ProductModal({ product, categories, onClose, onSave }) {
           <div style={P.row}>
             <div style={P.fg}>
               <label style={P.lbl}>Tên món *</label>
-              <input style={P.inp} value={form.name} onChange={e=>setForm({...form,name:e.target.value})} required placeholder="VD: Phở bò đặc biệt"/>
+              <input style={P.inp} value={form.name} onChange={e=>setForm({...form,name:e.target.value})} required placeholder="Nhập tên món"/>
             </div>
             <div style={P.fg}>
               <label style={P.lbl}>Danh mục *</label>
@@ -105,17 +105,17 @@ function ProductModal({ product, categories, onClose, onSave }) {
 
           <div style={P.fg}>
             <label style={P.lbl}>Mô tả</label>
-            <textarea style={{...P.inp,resize:'vertical',minHeight:72}} value={form.description||''} onChange={e=>setForm({...form,description:e.target.value})} placeholder="Mô tả ngắn về món ăn..."/>
+            <textarea style={{...P.inp,resize:'vertical',minHeight:72}} value={form.description||''} onChange={e=>setForm({...form,description:e.target.value})} placeholder="Nhập mô tả món ăn..."/>
           </div>
 
           <div style={P.row}>
             <div style={P.fg}>
               <label style={P.lbl}>Giá bán (VNĐ) *</label>
-              <input type="number" style={P.inp} value={form.price} onChange={e=>setForm({...form,price:e.target.value})} required min="0" placeholder="45000"/>
+              <input type="number" style={P.inp} value={form.price} onChange={e=>setForm({...form,price:e.target.value})} required min="0" placeholder="Nhập giá bán"/>
             </div>
             <div style={P.fg}>
               <label style={P.lbl}>Số lượng kho</label>
-              <input type="number" style={P.inp} value={form.stock_quantity} onChange={e=>setForm({...form,stock_quantity:Number(e.target.value)})} min="0" placeholder="50"/>
+              <input type="number" style={P.inp} value={form.stock_quantity} onChange={e=>setForm({...form,stock_quantity:Number(e.target.value)})} min="0" placeholder="Nhập số lượng"/>
               {Number(form.stock_quantity) === 0 && (
                 <span style={{fontSize:11,color:'#DC2626'}}>⚠ Tự động đánh dấu hết hàng</span>
               )}
@@ -124,7 +124,7 @@ function ProductModal({ product, categories, onClose, onSave }) {
 
           <div style={P.fg}>
             <label style={P.lbl}>URL hình ảnh</label>
-            <input style={P.inp} placeholder="https://..." value={form.image_url||''} onChange={e=>setForm({...form,image_url:e.target.value})}/>
+            <input style={P.inp} placeholder="Nhập URL hình ảnh" value={form.image_url||''} onChange={e=>setForm({...form,image_url:e.target.value})}/>
           </div>
 
           {isEdit && (

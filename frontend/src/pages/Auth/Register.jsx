@@ -142,7 +142,7 @@ export default function Register() {
             </button>
           </form>
 
-          <div style={S.divider}><span style={S.dividerText}>HOẶC ĐĂNG KÝ BẰNG</span></div>
+          <div style={S.divider}></div>
 
           <div style={S.socialRow}>
             <button style={S.socialBtn}>

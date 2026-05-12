@@ -48,13 +48,13 @@ function CouponModal({ coupon, onClose, onSave }) {
                 style={{...M.inp,fontFamily:'monospace',textTransform:'uppercase',letterSpacing:1}}
                 value={form.code}
                 onChange={e=>setForm({...form,code:e.target.value.toUpperCase()})}
-                placeholder="VD: WELCOME30"
+                placeholder="NHẬP MÃ CODE"
                 required
                 disabled={isEdit}
               />
             </div>
             <div style={M.fg}>
-              <label style={M.lbl}>Loại giảm *</label>
+              <label style={M.lbl}>Loại mã giảm giá *</label>
               <select style={M.inp} value={form.discount_type} onChange={e=>setForm({...form,discount_type:e.target.value})}>
                 <option value="percent">% Phần trăm</option>
                 <option value="fixed">Số tiền cố định (VNĐ)</option>
@@ -75,13 +75,13 @@ function CouponModal({ coupon, onClose, onSave }) {
 
           <div style={M.fg}>
             <label style={M.lbl}>Mô tả</label>
-            <input style={M.inp} value={form.description||''} onChange={e=>setForm({...form,description:e.target.value})} placeholder="VD: Giảm 30% cho đơn hàng đầu tiên"/>
+            <input style={M.inp} value={form.description||''} onChange={e=>setForm({...form,description:e.target.value})} placeholder="Nhập mô tả mã giảm giá..."/>
           </div>
 
           <div style={M.row}>
             <div style={M.fg}>
               <label style={M.lbl}>Số lượt tối đa</label>
-              <input type="number" style={M.inp} value={form.max_uses||''} onChange={e=>setForm({...form,max_uses:e.target.value})} min="1" placeholder="Không giới hạn"/>
+              <input type="number" style={M.inp} value={form.max_uses||''} onChange={e=>setForm({...form,max_uses:e.target.value})} min="1" placeholder="Nhập số lượt sử dụng tối đa"/>
             </div>
             <div style={M.fg}>
               <label style={M.lbl}>Ngày hết hạn</label>
