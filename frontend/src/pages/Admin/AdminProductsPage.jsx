@@ -9,6 +9,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import api from '../../services/axios';
 import productService from '../../services/productService';
+import { FiShoppingBag } from "react-icons/fi";
 
 // ── Shared Sidebar ────────────────────────────────────────
 export function AdminSidebar() {
@@ -16,7 +17,7 @@ export function AdminSidebar() {
   const { user } = useAuth();
   const links = [
     { path:'/admin',          label:'Bảng điều khiển',     icon: FiGrid },
-    { path:'/admin/orders',   label:'Quản lý đơn hàng',    icon: FiShoppingCart },
+    { path:'/admin/orders',   label:'Quản lý đơn hàng',    icon: FiShoppingBag  },
     { path:'/admin/products', label:'Quản lý thực đơn',    icon: FiPackage },
     { path:'/admin/coupons',  label:'Quản lý mã giảm giá', icon: FiTag },
   ];

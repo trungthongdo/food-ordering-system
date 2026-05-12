@@ -8,7 +8,6 @@ import {
 } from 'react-icons/fi';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../services/axios';
-
 const TABS = [
   { key: 'all',       label: 'Tất cả' },
   { key: 'pending',   label: 'Chờ duyệt' },
@@ -86,6 +85,7 @@ const SS = {
 };
 
 export default function AdminOrdersPage() {
+    const navigate = useNavigate();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('all');
@@ -236,7 +236,12 @@ export default function AdminOrdersPage() {
                             <FiXCircle size={14} />
                           </button>
                         )}
-                        <button style={S.detailBtn}>Chi tiết →</button>
+                        <button
+                      style={S.detailBtn}
+                      onClick={() => navigate(`/admin/orders/${order.id}`)}
+                    >
+                      Chi tiết →
+                    </button>
                       </div>
                     </td>
                   </tr>

@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../services/axios';
-import { FiGrid, FiShoppingBag, FiMenu, FiPlus } from 'react-icons/fi';
+import { FiGrid, FiShoppingBag, FiMenu, FiPlus, FiLogOut } from 'react-icons/fi';
+
 import { 
   FaMoneyBillWave, 
   FaClipboardList, 
@@ -11,8 +12,14 @@ import {
 } from 'react-icons/fa';
 function AdminSidebar() {
   const location = useLocation();
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const handleLogout = async () => {
+    if (window.confirm('Bạn có chắc chắn muốn đăng xuất khỏi hệ thống quản trị?')) {
+      await logout();
+      navigate('/login'); // Chuyển về trang login sau khi đăng xuất
+    }
+  };
   const links = [
     { path: '/admin',          label: 'Bảng điều khiển', icon: <FiGrid size={16} /> },
     { path: '/admin/orders',   label: 'Quản lý đơn hàng', icon: <FiShoppingBag size={16} /> },
@@ -43,15 +50,31 @@ function AdminSidebar() {
           </div>
         </div>
         {/* Nút này chỉ navigate sang trang products — modal ở AdminProductsPage */}
-        <button style={sideStyles.addBtn} onClick={() => navigate('/admin/products')}>
-          <FiPlus size={14} style={{ marginRight: 4 }} /> Thêm món mới
+       
+        <button style={sideStyles.logoutBtn} onClick={handleLogout}>
+          <FiLogOut size={14} style={{ marginRight: 8 }} /> Đăng xuất
         </button>
       </div>
     </aside>
   );
 }
 
-const sideStyles = {
+const sideStyles = {logoutBtn: {
+    width: '100%',
+    marginTop: 12,
+    background: '#C84B11', 
+    color: 'white',        
+    border: 'none',
+    padding: '10px',
+    borderRadius: 10,
+    fontWeight: 600,      
+    cursor: 'pointer',
+    fontSize: 13,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    transition: 'all 0.15s ease-in-out',
+  },
   sidebar: {
     width: 220, background: '#FFF5F0', borderRight: '1px solid #F0D5C8',
     minHeight: '100vh', display: 'flex', flexDirection: 'column', padding: '24px 0', flexShrink: 0,
@@ -224,5 +247,5 @@ const styles = {
   topProdRank: { fontSize: 15, fontWeight: 700, color: '#C84B11', minWidth: 24 },
   topProdImg: { width: 40, height: 40, borderRadius: 8, background: '#FFF5F0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 },
   topProdName: { fontSize: 13, fontWeight: 600, color: '#1A0A00' },
-  topProdSold: { fontSize: 11, color: '#7A4A2A' },
+  topProdSold: { fontSize: 11, color: '#7A4A2A' }
 };
