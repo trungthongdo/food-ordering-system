@@ -13,7 +13,6 @@ import Footer from '../../components/common/Footer';
 import ProductCard from '../../components/common/ProductCard';
 import productService from '../../services/productService';
 import { ImHipster } from "react-icons/im";
-// Map tên danh mục → icon react
 const CATEGORY_ICONS = {
   'Cơm':           MdSetMeal,
   'Mì':            MdRamenDining,
@@ -49,21 +48,26 @@ export default function HomePage() {
       <main>
         {/* ── Hero ── */}
         <div style={S.hero}>
-          <div style={S.heroLeft}>
-            <span>ƯU ĐÃI ĐỘC QUYỀN</span>
-            <h1 >Giảm 30% cho<br />đơn hàng đầu tiên</h1>
-            <p style={S.heroDesc}>Khám phá hương vị truyền thống Việt Nam với phong cách đương đại tinh tế.</p>
-            <button style={S.heroBtn} onClick={() => navigate('/products')}>
-              Đặt ngay hôm nay <FiArrowRight size={16} />
-            </button>
-          </div>
+         <div style={S.heroLeft}>
+  <span style={S.heroBadge}>ƯU ĐÃI ĐỘC QUYỀN</span>
+  <h1 style={S.heroTitle}>
+    Giảm 30% cho đơn hàng<br />
+    <span style={{ display: 'block', marginTop: '8px' }}> đầu tiên</span>
+  </h1>
+  <p style={S.heroDesc}>
+    Khám phá hương vị truyền thống Việt Nam với phong cách đương đại tinh tế và tuyệt vời.
+  </p>
+  <button style={S.heroBtn} onClick={() => navigate('/products')}>
+    Đặt ngay hôm nay <FiArrowRight size={16} />
+  </button>
+</div>
           <div style={S.heroRight}>
             <div style={S.heroCard1}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 18}}>
                 <div style={{ ...S.heroCardIcon, background: 'rgba(255,255,255,0.2)' }}>
                   <FiZap size={18} color="white" />
                 </div>
-                <span style={{ fontWeight: 700, color: 'white', fontSize: 16 }}>GIAO HÀNG CỰC NHANH</span>
+                <span style={{ fontWeight: 600, color: 'white', fontSize: 18 }}>Giao hàng cực nhanh</span>
               </div>
               <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.85)', marginBottom: 12 }}>Đảm bảo nóng hổi trong 30 phút</p>
               <span style={S.heroCardLink}>Tìm hiểu thêm <FiArrowRight size={14} /></span>
@@ -71,9 +75,9 @@ export default function HomePage() {
             <div style={S.heroCard2}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
                 <div style={{ ...S.heroCardIcon, background: '#FDE8DC' }}>
-                  <FiHeart size={18} color="#d65114" />
+                  <FiHeart size={18} color="#f18452" />
                 </div>
-                <span style={{ fontWeight: 700, color: '#1A0A00', fontSize: 20 }}>Thực đơn Sức khoẻ</span>
+                <span style={{ fontWeight: 600, color: '#1A0A00', fontSize: 18 }}>Thực đơn sức khoẻ</span>
               </div>
               <p style={{ fontSize: 15, color: '#7A4A2A', marginBottom: 12 }}>Sử dụng nguyên liệu hữu cơ</p>
               <p style={{ fontSize: 15, color: '#7A4A2A', marginBottom: 12 }}>Đảm bảo chất lượng an toàn thực phẩm</p>
@@ -105,9 +109,7 @@ export default function HomePage() {
         onMouseLeave={() => setHoveredCat(null)}
         style={{ 
           ...S.catItem, 
-          // Chỉ hiện nền cam nhạt khi ĐANG được chọn
           ...(isActive ? S.catItemOn : {}),
-          // Hiệu ứng nhích lên khi hover
           ...(isHovered ? { transform: 'translateY(-4px)' } : {}),
           transition: 'all 0.25s ease-in-out'
         }}
@@ -118,23 +120,18 @@ export default function HomePage() {
       >
         <div style={{ 
           ...S.catIconWrap, 
-          // Nếu đang Active: Nền cam, viền cam. 
-          // Nếu đang Hover: Viền cam, nền trắng.
-          // Bình thường: Viền xám nhạt, nền trắng.
           ...(isActive ? S.catIconWrapOn : isHovered ? { borderColor: '#C84B11', background: '#white' } : { borderColor: '#F0D5C8', background: 'white' }),
           borderWidth: '1.5px',
           borderStyle: 'solid'
         }}>
           <CatIcon 
             size={24} 
-            // Icon trắng nếu Active, màu cam nếu Hover hoặc bình thường
             color={isActive ? 'white' : '#C84B11'} 
           />
         </div>
         
         <span style={{ 
           ...S.catName, 
-          // Chữ màu cam và đậm khi Active hoặc Hover, còn lại màu đen
           ...((isActive || isHovered) 
             ? { color: '#C84B11', fontWeight: 700 } 
             : { color: '#1A0A00', fontWeight: 500 }) 
@@ -204,17 +201,80 @@ export default function HomePage() {
 }
 
 const S = {
-  hero: { maxWidth: 1200, margin: '0 auto', padding: '40px 24px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, alignItems: 'center' },
-  heroLeft: { background: 'linear-gradient(135deg, #8B3A0F 0%, #C84B11 60%, #E8601C 100%)', borderRadius: 20, padding: '48px 40px', color: 'white' },
-  heroBadge: { background: 'rgba(255,255,255,0.2)', padding: '4px 14px', borderRadius: 20, fontSize: 11, fontWeight: 700, letterSpacing: 1, display: 'inline-block', marginBottom: 16 },
-  heroTitle: { fontSize: 40, fontWeight: 900, lineHeight: 1.2, marginBottom: 16 },
-  heroDesc: { fontSize: 14, opacity: 0.85, marginBottom: 28, lineHeight: 1.7 },
-  heroBtn: { display: 'inline-flex', alignItems: 'center', gap: 8, background: 'white', color: '#C84B11', border: 'none', padding: '12px 28px', borderRadius: 8, fontWeight: 700, fontSize: 15, cursor: 'pointer' },
-  heroRight: { display: 'flex', flexDirection: 'column', gap: 16 },
-  heroCard1: { background: '#C84B11', borderRadius: 16, padding: '22px 24px', flex: 1 },
-  heroCard2: { background: '#FFF5F0', borderRadius: 16, padding: '22px 24px', flex: 1 },
+ hero: { 
+    maxWidth: 1200, 
+    margin: '0 auto', 
+    padding: '40px 24px', 
+    display: 'grid', 
+    gridTemplateColumns: '1.4fr 1fr', // Tỷ lệ 60/40 giúp bảng cân đối hơn
+    gap: 24, 
+    alignItems: 'stretch' // Ép các bảng cao bằng nhau
+  },
+ heroLeft: { 
+    background: 'linear-gradient(135deg, #e66b2a 0%, #C84B11 60%, #E8601C 100%)', 
+    borderRadius: 24, 
+    padding: '56px 48px', 
+    color: 'white',
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center'
+  },
+  heroBadge: {  padding: '4px 14px', borderRadius: 20, fontSize: 14 , fontWeight: 700, letterSpacing: 1, display: 'inline-block', marginBottom: 16 },
+heroTitle: { 
+    fontSize: 42, 
+    fontWeight: 600, 
+    lineHeight: 1.2, 
+    marginBottom: 20,
+    letterSpacing: '-0.5px' 
+  },
+ heroDesc: { 
+    fontSize: 15, 
+    opacity: 0.9, 
+    marginBottom: 32, 
+    lineHeight: 1.6,
+    maxWidth: '90%'
+  },
+  heroBtn: { 
+    width: 'fit-content',
+    display: 'inline-flex', 
+    alignItems: 'center', 
+    gap: 8, 
+    background: 'white', 
+    color: '#C84B11', 
+    border: 'none', 
+    padding: '14px 32px', 
+    borderRadius: 12, 
+    fontWeight: 700, 
+    fontSize: 16, 
+    cursor: 'pointer',
+    transition: 'transform 0.2s'
+  },
+ heroRight: { 
+    display: 'flex', 
+    flexDirection: 'column', 
+    gap: 20 
+  },
+  heroCard1: { 
+    background: '#a568e7', 
+    borderRadius: 24, 
+    padding: '28px', 
+    flex: 1,
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center'
+  },
+  heroCard2: { 
+    background: '#93f1e1', 
+    borderRadius: 24, 
+    padding: '28px', 
+    flex: 1,
+    border: '1px solid #FDE8DC',
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center'
+  },
   heroCardIcon: { width: 36, height: 36, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' },
-  heroCardLink: { display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 13, fontWeight: 600, color: 'rgba(255,255,255,0.9)', cursor: 'pointer' },
+  heroCardLink: { display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 13, fontWeight: 300, color: 'rgba(255,255,255,0.9)', cursor: 'pointer' },
 
   section: { maxWidth: 1200, margin: '0 auto', padding: '40px 24px 0' },
   sectionHead: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 24 },
@@ -222,7 +282,15 @@ const S = {
   sectionDesc: { fontSize: 13, color: '#7A4A2A', marginTop: 4 },
   seeAll: { display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 13, color: '#C84B11', cursor: 'pointer', fontWeight: 500 },
 
-  catRow: { display: 'flex', gap: 12, flexWrap: 'wrap' },
+catRow: { 
+  border: '2px solid #eabfaa', 
+  borderRadius: '50px',        
+  padding: '10px 30px',       
+  display: 'flex', 
+  gap: 12, 
+  flexWrap: 'wrap',  
+  backgroundColor: 'white'   
+},
   catItem: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, cursor: 'pointer', padding: '12px 16px', borderRadius: 12, transition: 'background 0.2s', minWidth: 80 },
   catItemOn: { background: '#FDE8DC' },
   catIconWrap: { width: 56, height: 56, borderRadius: '50%', background: 'white', border: '1.5px solid #F0D5C8', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' },
